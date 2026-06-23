@@ -1,0 +1,17 @@
+.app-layout {
+  /* display flex makes the sidebar and the page layout be ordered beside each other smoothly*/
+  display: flex;
+  /* the layout will take 100% of the screen hight so there will be no white spaces in the web page */
+  min-height: 100vh;
+}
+
+.main-content {
+  /* we used flex 1 so the page content layout will fill all free space in the screen besid the sidebar */
+  flex: 1;
+  margin-left: 260px;
+  padding: 32px;
+  background: #f5f7fb;
+  min-height: 100vh;
+  /* we used scroll behavior Smooth so the scrolling be smooth for in-page content rather that sudden jump */
+  scroll-behavior: smooth;
+}

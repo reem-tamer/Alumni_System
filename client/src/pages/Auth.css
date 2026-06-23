@@ -1,0 +1,380 @@
+/* This file is the design file of the login and register pages */
+
+/* make the page hight be equall to screen hight so there is no white area apper */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  /* make all items and content in the center of the screen */
+  align-items: center;
+  justify-content: center;
+  /* make the background of the login and regiter page color */
+  background: #042a4a;
+  padding: 20px;
+}
+
+.auth-container {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  min-height: 580px;
+  border-radius: 24px; 
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+  /* if the user open the website the container that have content and items appears with animation zoom in  */
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* in the container left part put the eui image*/
+
+.auth-left {
+  flex: 1;
+  background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95)), url('../assets/EUI.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+
+.auth-brand {
+  margin-bottom: 40px;
+  margin-top: 110px;
+}
+
+.brand-icon {
+  font-size: 56px; 
+  color: #94a3b8; 
+  margin-bottom: 16px;
+}
+
+.auth-brand h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.auth-brand p {
+  font-size: 16px;
+  color: #cbd5e1; 
+  line-height: 1.6;
+}
+
+.auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+/* to write the 3 statements under the system name we use the feature dot to put 3 dots with blue color to write each statment */
+.feature-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #055272; 
+  flex-shrink: 0;
+  
+}
+
+/* in the right area of the container */
+.auth-right {
+  flex: 1;
+  background: #fff;
+  padding: 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+/* we identify the width of the form (writing box) to not exceed the container */
+.auth-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form-container h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1c1e21; 
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: #65676b;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+/* if the user write wrong password or emal or leave them empty the box with red message error will apear */
+.auth-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* we used form row to allow put 2 raw beside each other */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* icon appears in the form box  */
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: #9ca3af;
+  font-size: 18px;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Hide icon when input is focused or has typed content */
+.input-wrapper input:focus + .input-icon,
+.input-wrapper input:not(:placeholder-shown) + .input-icon,
+.input-wrapper select:focus + .input-icon {
+  opacity: 0;
+  transform: scale(0.7) translateX(-4px);
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border: 2px solid transparent; 
+  border-radius: 14px; 
+  font-size: 15px;
+  color: #1c1e21;
+  background: #f0f2f5; 
+  transition: all 0.2s ease;
+}
+
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"] {
+  padding-right: 44px;
+}
+
+/* to Shift padding left when icon is hidden */
+.input-wrapper input:focus,
+.input-wrapper input:not(:placeholder-shown) {
+  padding-left: 16px;
+}
+.input-wrapper select:focus {
+  padding-left: 16px;
+}
+
+/* Placeholder hidden by default, shown on focus */
+.input-wrapper input::placeholder {
+  color: #8c939d;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.input-wrapper input:focus::placeholder {
+  opacity: 1;
+}
+
+.form-group input:not(.input-wrapper input) {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  background: #f0f2f5;
+  border-radius: 14px;
+  font-size: 15px;
+  color: #1c1e21;
+  transition: all 0.2s ease;
+}
+
+/* when the user click on the form box the boarder will be colored blue */
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.form-group input:focus {
+  outline: none;
+  background: #ffffff; 
+  border-color: #0a66c2; 
+  box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.15); 
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+.password-toggle-btn:hover {
+  color: #0757a7;
+}
+
+/* the sign in button  */
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  background: #0757a7; 
+  color: #fff;
+  border: none;
+  border-radius: 24px; 
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+/* when hovering on the sign in button the button rise upward*/
+.auth-btn:hover {
+  background: #024f9c; 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 102, 194, 0.2);
+}
+.auth-btn:active {
+  transform: translateY(0);
+}
+
+/* when clicking on the button its size will dec to make it apper like the buttin is being clicked on */
+.auth-btn:active {
+  transform: scale(0.98);
+}
+/* we make the footer to put (donat have account so sign up or in registeration if you already have account so login */
+.auth-footer-text {
+  text-align: center;
+  font-size: 14.5px;
+  color: #65676b;
+  margin-top: 24px;
+}
+
+.auth-footer-text a {
+  color: #0759ac;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* if user hover on the sign up button it will be underlined */
+.auth-footer-text a:hover {
+  color: #044b93;
+  text-decoration: underline;
+}
+
+/* customize the demo accounts button */
+.demo-accounts {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+/* Demo accounts for tring the website until making the backend  */
+.demo-title {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.demo-btn {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 20px; 
+  background: #f0f2f5;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: all 0.2s ease;
+}
+
+/* on hovering on the demo account button it will changed to blue color */
+.demo-btn:hover {
+  background: #eef2ff;
+  color: #0a66c2;
+}
+
+/* we made this code to customize the website to work also on phones if the screen width is small like phones screens */
+@media (max-width: 768px) {
+  /* Rather than the website is left and right containers, they will appears vertically*/
+  .auth-container {
+    flex-direction: column;
+    max-width: 440px;
+  }
+
+  .auth-left {
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .brand-logo {
+    margin: 0 auto 20px auto; 
+  }
+
+  .auth-features {
+    align-items: center; 
+  }
+
+  .auth-right {
+    padding: 40px 24px;
+  }
+
+  /* make also the form boxes that are beside each other to be on top of each other to be easily seen on the phone screen */
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,60 @@
+
+.directory-page {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.filter-panel select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 32px !important;
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus {
+  outline: none !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+  transition: all 0.2s ease;
+}
+
+/* When the company hovers over an alumni card, make it float up slightly */
+.alumni-grid > div {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.alumni-grid > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+  border-color: #c7d2fe !important;
+}
+
+/* The 'View Full Profile' button hover effect */
+.alumni-grid a {
+  background-color: #f3f4f6 !important;
+  color: #4f46e5 !important;
+  border: 1px solid #e5e7eb;
+}
+
+.alumni-grid > div:hover a {
+  background-color: #6366f1 !important;
+  color: #ffffff !important;
+  border-color: #6366f1;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .filter-panel {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .filter-group {
+    width: 100% !important;
+  }
+}

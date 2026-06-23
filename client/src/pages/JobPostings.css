@@ -1,0 +1,583 @@
+.jobs-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.jobs-page .page-header h1 {
+  font-size: 1.75rem;
+  color: #1a1f36;
+  margin: 0 0 4px;
+}
+.jobs-page .page-header p {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.jobs-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.jobs-search {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 520px;
+}
+
+.jobs-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6366f1;
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+
+.jobs-search-input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #1a1f36;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jobs-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.jobs-search-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+/* Filters buttons */
+.jobs-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1px solid #e2e5ea;
+  background: #fff;
+  color: #6b7280;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.filter-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  transform: translateY(-1px);
+}
+.filter-btn.active {
+  background: #6366f1;
+  color: #fff;
+  border-color: #6366f1;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Grid to draw the job application cards */
+.jobs-grid {
+  display: grid;
+  /* make the grid responsive  */
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+/* Design Job Card */
+.job-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.job-card:nth-child(1) { animation-delay: 0s; }
+.job-card:nth-child(2) { animation-delay: 0.06s; }
+.job-card:nth-child(3) { animation-delay: 0.12s; }
+.job-card:nth-child(4) { animation-delay: 0.18s; }
+.job-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+}
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.job-card-header h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  color: #1a1f36;
+}
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d1d5db;
+  font-size: 1.1rem;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s, transform 0.2s;
+}
+.delete-btn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+  transform: scale(1.15);
+}
+.job-company {
+  color: #6366f1;
+  font-weight: 600;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+
+.applied-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.job-details {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.job-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+.badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+.badge:hover {
+  transform: scale(1.05);
+}
+/* design badges colors for each Job type */
+.badge-green { background: #ecfdf5; color: #059669; }
+.badge-blue { background: #eff6ff; color: #185cee; }
+.badge-orange { background: #fff7ed; color: #ea580c; }
+.badge-purple { background: #f5f3ff; color: #7c3aed; }
+.badge-gray { background: #f3f4f6; color: #6b7280; }
+
+.job-description {
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  flex: 1;
+}
+.job-card .job-description,
+.job-card .job-requirements p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.job-card .job-description {
+  -webkit-line-clamp: 2;
+}
+.job-card .job-requirements p {
+  -webkit-line-clamp: 2;
+}
+.job-requirements {
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+.job-requirements strong {
+  color: #1a1f36;
+}
+.job-requirements p {
+  margin: 4px 0 0;
+}
+.job-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 0.82rem;
+  color: #9ca3af;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.job-deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.job-applications {
+  color: #6366f1;
+  font-weight: 600;
+}
+
+/* if there are no Jobs in the page */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+}
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* Modal here is in the admin perspective so he can add new Job */
+
+/* make an overlay so the popup screen appears and the backgroud will be covered */
+.modal-overlay {
+  /* make that overlay fixed evem if the admin scroll */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease both;
+}
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  /* to not cover the whole page  */
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: scaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1a1f36;
+}
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 6px;
+}
+.modal-close:hover {
+  background: #f3f4f6;
+  color: #1a1f36;
+}
+
+/* make the form to input the data in this page */
+.modal-form {
+  padding: 24px;
+}
+/* make a group of form */
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  /* make the label in a separete line and the form box under it */
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #374151;
+}
+/* the text form box */
+.form-group input,
+/* the drobdown form */
+.form-group select,
+/* big text boxes */
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e2e5ea;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+/* when user click on the bar to write or select  */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+.form-group textarea {
+  resize: vertical;
+}
+
+/* to put 2 bars beside each other */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* design buttons (save and cancel) */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 8px 20px;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.job-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+.job-modal-card {
+  position: relative;
+  width: min(100%, 960px);
+  max-height: min(90vh, 920px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.32);
+  animation: scaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.job-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.job-modal-close:hover {
+  background: #e5e7eb;
+}
+
+.job-modal-content {
+  padding: 32px;
+}
+
+.job-modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  padding-right: 56px;
+}
+
+.job-modal-eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6366f1;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.job-modal-header h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  color: #111827;
+}
+
+.job-modal-company {
+  margin: 8px 0 0;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.job-modal-company a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.job-modal-badge {
+  min-width: 104px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f5f3ff;
+  color: #7c3aed;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.job-modal-meta {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.job-modal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.job-modal-description {
+  margin: 24px 0 0;
+  color: #4b5563;
+  line-height: 1.7;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+.job-modal-block {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f9fafb;
+  border: 1px solid #eef2f7;
+}
+
+.job-modal-block strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.job-modal-block p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.job-modal-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .job-modal-overlay {
+    padding: 12px;
+  }
+
+  .job-modal-card {
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+
+  .job-modal-content {
+    padding: 22px;
+  }
+
+  .job-modal-header {
+    flex-direction: column;
+    padding-right: 44px;
+  }
+}
+
+/* job source badges */
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.source-company { background: #e0f2fe; color: #1d4ed8; border: 1px solid #bae6fd; }
+.source-internal { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.source-external { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+
+/* apply externally button */
+.btn-external {
+  background: #f97316 !important;
+  color: #fff !important;
+  border: none;
+  padding: 5px 10px ;
+  font-size: 0.80rem ;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-external:hover {
+  background: #ea580c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+}
+

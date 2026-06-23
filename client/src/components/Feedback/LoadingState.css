@@ -1,0 +1,30 @@
+.loading-state {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6366f1;
+  animation: loadingSpin 0.8s linear infinite;
+}
+
+.loading-message {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+@keyframes loadingSpin {
+  to { transform: rotate(360deg); }
+}
